@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: cms-backend-demo
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn MainApplication:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health/ready
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: APP_ENV
+        value: staging
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DOCS_ENABLED
+        value: true
+      - key: TRUSTED_HOSTS
+        value: "*"
+      - key: DB_URL
+        value: sqlite+pysqlite:///./demo.db
+      - key: DB_USERNAME
+        value: ""
+      - key: DB_PASSWORD
+        value: ""
+      - key: AUTO_INITIALIZE_SCHEMA
+        value: true
+      - key: RUN_MIGRATIONS_ON_STARTUP
+        value: false
+      - key: BOOTSTRAP_ADMIN_ENABLED
+        value: true
+      - key: BOOTSTRAP_ADMIN_USERNAME
+        value: admin
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        value: admin12345
+      - key: BOOTSTRAP_ADMIN_EMAIL
+        value: admin@example.com
+      - key: BOOTSTRAP_SAMPLE_DATA_ENABLED
+        value: true
+      - key: JWT_SECRET
+        value: change-this-before-sharing-the-link
+      - key: CORS_ALLOWED_ORIGIN_PATTERNS
+        value: "*"
